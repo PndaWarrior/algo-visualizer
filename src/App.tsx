@@ -67,8 +67,8 @@ export default function App() {
   const barItemHeights: number[] = useMemo(() => {
     const items: number[] = [];
     for (let i = 0; i < 100; i++) {
-      items.push(Math.floor(Math.random() * 1000));
-      // items.push(1000);
+      // The height of the bar should probalby be a set number, but we should allow user to minimize the height
+      items.push(Math.floor(Math.random() * 600));
     }
     return items;
   }, []);
@@ -87,7 +87,10 @@ export default function App() {
     }, []);
 
   const onClickStartSorting = useCallback(() => {
-    updateHighlightedBarItemIndexesHandler({ add: [1, 5, 10], remove: [] });
+    updateHighlightedBarItemIndexesHandler({
+      add: [1, 5, 10, 55, 56, 57, 58, 59, 60],
+      remove: [],
+    });
   }, []);
 
   const onSortingAlgoChange = useCallback(() => {}, []);
@@ -103,7 +106,11 @@ export default function App() {
       >
         <AppHeader />
         <Stack direction="row" height="100%" alignItems="center">
-          <Button variant="contained" color="primary">
+          <Button
+            variant="contained"
+            color="primary"
+            onClick={onClickStartSorting}
+          >
             Begin sorting simulation
           </Button>
           <Divider orientation="vertical" sx={{ margin: "10px" }} />
@@ -145,6 +152,7 @@ export default function App() {
       >
         {barItemHeights.map((height, index) => (
           <BarItem
+            key={index}
             height={height}
             color={
               highlightedBarItemIndexes.has(index)
